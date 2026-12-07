@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 # Despliega (o actualiza) el correo de tekhos.com (ADR-006): envío en eu-west-1 y recepción comodín en us-east-1.
-# No imprime ningún secreto. Uso: FORWARD_TO=buzon@personal scripts/deploy-email.sh
+# No imprime ningún secreto. Uso: scripts/deploy-email.sh (FORWARD_TO=otro@buzon para cambiar el destino del reenvío)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PROFILE=teamcloud
 ACCOUNT=417032138187
 SEND_REGION=eu-west-1
 RECV_REGION=us-east-1
-: "${FORWARD_TO:?Falta FORWARD_TO (buzón personal que recibe el reenvío)}"
+FORWARD_TO="${FORWARD_TO:-info@teamcloudsolutions.com}"
 
 actual=$(aws sts get-caller-identity --profile "$PROFILE" --query Account --output text)
 if [ "$actual" != "$ACCOUNT" ]; then echo "La cuenta es $actual y debe ser $ACCOUNT: se para." >&2; exit 1; fi
 
 node scripts/build-email-stack.mjs --check
 
-echo "==> Envío (SES $SEND_REGION): identidad, DKIM, MAIL FROM, SPF, DMARC y usuario SMTP"
+echo "==> Envío (SES $SEND_REGION): identidad, DKIM, MAIL FROM, SPF, DMARC"
 aws cloudformation deploy --profile "$PROFILE" --region "$SEND_REGION" \
   --template-file infra/email/sending.yml --stack-name tekhos-email-sending \
   --capabilities CAPABILITY_NAMED_IAM --no-fail-on-empty-changeset >/dev/null

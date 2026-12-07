@@ -11,7 +11,8 @@ Parameters:
     Default: Z08954321AWQSUIZTG8S4
   ForwardTo:
     Type: String
-    Description: Buzon personal que recibe el reenvio
+    Default: info@teamcloudsolutions.com
+    Description: Buzon de la empresa que recibe el reenvio
   SendingRegion:
     Type: String
     Default: eu-west-1
