@@ -8,7 +8,7 @@
 
 - Andrés necesita una dirección de dominio propio para el contacto de la landing (C1) y para validar la marca Tekhos: `andres.mejia@tekhos.com`, y más adelante `info@`, `support@`, `hola@` y otras sin tocar infraestructura.
 - Más adelante habrá Google Workspace para Tekhos; hasta entonces basta con recibir en el Gmail personal y responder desde la dirección de Tekhos.
-- La cuenta `966378755474` tiene SES en producción en eu-west-1. En esa región el conjunto de reglas de recepción activo es `fenora-dev-rules`, de FENORA, y SES solo admite un conjunto activo por región.
+- La cuenta `966378755474` tenía SES en producción en eu-west-1. Desde diciembre de 2026 el correo vive en la cuenta de Team Cloud `417032138187` (perfil `teamcloud`), con la misma separación de regiones. En esa región el conjunto de reglas de recepción activo es `fenora-dev-rules`, de FENORA, y SES solo admite un conjunto activo por región.
 
 ## Decisión
 

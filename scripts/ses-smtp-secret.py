@@ -16,7 +16,7 @@ from email.utils import formatdate, make_msgid
 
 import boto3
 
-PROFILE, ACCOUNT, REGION = "fintrack-dev", "966378755474", "eu-west-1"
+PROFILE, ACCOUNT, REGION = "teamcloud", "417032138187", "eu-west-1"
 USER, SECRET = "tekhos-ses-smtp", "tekhos/ses-smtp"
 HOST, PORT = f"email-smtp.{REGION}.amazonaws.com", 587
 FROM = "andres.mejia@tekhos.com"

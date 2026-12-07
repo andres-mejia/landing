@@ -8,7 +8,7 @@ Parameters:
     Default: tekhos.com
   HostedZoneId:
     Type: String
-    Default: Z025408038NPHX3W382AH
+    Default: Z08954321AWQSUIZTG8S4
   ForwardTo:
     Type: String
     Description: Buzon personal que recibe el reenvio
