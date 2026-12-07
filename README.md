@@ -1,6 +1,6 @@
 # andres-mejia/landing
 
-Landing personal de Andrés Mejía, arquitecto de software. Bilingüe EN/ES, con tema oscuro y claro. Se despliega en AWS Amplify Hosting en https://andres.tekhos.com.
+Landing personal de Andrés Mejía, arquitecto de software. Bilingüe EN/ES, con tema oscuro y claro. Se despliega en AWS Amplify Hosting en https://andres.teamcloudsolutions.com.
 
 ```bash
 nvm use && npm ci

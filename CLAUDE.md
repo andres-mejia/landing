@@ -4,7 +4,7 @@ Landing de una página para Andrés Mejía, arquitecto de software independiente
 
 - **Repo:** `andres-mejia/landing` (público), rama por defecto `main`. Se creó vacío: el primer commit inicializa `main`; todo lo demás entra por PR.
 - **Remoto SSH local:** `github-andres:andres-mejia/landing.git`. El alias está en `~/.ssh/config`.
-- **Dominio:** esta landing se publica en `andres.tekhos.com`. `tekhos.com` es la landing de la empresa (Tekhos) y vive en otro repo: desde aquí solo se tocan sus registros DNS de `andres` (Amplify) y los de correo de `infra/email/` (ADR-006).
+- **Dominio:** esta landing se publica en `andres.teamcloudsolutions.com` (desde 2026-12-07; antes `andres.tekhos.com`, que redirige aquí). La empresa es Team Cloud Solutions y `tekhos.com` queda como marca: desde aquí solo se tocan el subdominio `andres` (Amplify) y el correo de `infra/email/` (ADR-006).
 - **Proyecto de referencia:** `andres-mejia/me-beauty-site`. Todas las landings siguen su mismo flujo (Spec Kit, Impeccable, milestones, Amplify, git). Ante la duda de cómo se hace algo aquí, mira cómo se hizo allí.
 - **El proyecto vive en la raíz del repo.**
 
@@ -85,7 +85,7 @@ Si Playwright no tiene navegador instalado: `npx playwright install chromium`. E
   2. `npm test` y `npm run detect`.
   3. Capturas de escritorio (1440×900) y móvil (390×844), en ambos temas, con `playwright-cli` en `docs/reviews/<AAAA-MM-DD>-<tema>/`.
   4. Parada con resumen.
-  5. PR y, con el CI en verde, merge a `main`: Amplify lo publica solo en https://andres.tekhos.com.
+  5. PR y, con el CI en verde, merge a `main`: Amplify lo publica solo en https://andres.teamcloudsolutions.com.
   6. Los comentarios de Andrés se convierten en issues con la etiqueta `refine`.
 
 ## Skills
@@ -131,14 +131,14 @@ Si Playwright no tiene navegador instalado: `npx playwright install chromium`. E
 
 ## Despliegue: AWS Amplify (ADR-002)
 
-- **App y destino:** app `landing-andres-mejia` (`d1hswm1m43q8p7`), región `eu-west-1`, cuenta `966378755474`, la misma que `me-beauty-site`. Rama `main` publicada en https://andres.tekhos.com (y en https://main.d1hswm1m43q8p7.amplifyapp.com), con `noindex` hasta que Andrés decida `SITE_INDEXABLE=true`.
-- **Variables de la rama `main`:** `SITE_URL=https://andres.tekhos.com`. `SITE_INDEXABLE` no está definida.
+- **App y destino:** app `landing-andres-mejia` (`d1bcjqd24lgeaa`), región `eu-west-1`, cuenta de Team Cloud `417032138187`, la misma que `me-beauty-site`. Rama `main` publicada en https://andres.teamcloudsolutions.com (y en https://main.d1bcjqd24lgeaa.amplifyapp.com), con `noindex` hasta que Andrés decida `SITE_INDEXABLE=true`.
+- **Variables de la rama `main`:** `SITE_URL=https://andres.teamcloudsolutions.com`. `SITE_INDEXABLE` no está definida.
 - **Cada merge a `main` despliega.** Nunca se hace push directo a `main`: todo entra por PR con el CI en verde.
 - **El build se controla desde el repo:** `amplify.yml`, `customHttp.yml` y `scripts/build.mjs`. Los cambios en estos ficheros pasan por PR.
 - **`amplify.yml` solo contiene comandos simples o llamadas a scripts; nada de código en línea.** `npm run check:deploy` es obligatorio antes de cualquier push que toque `amplify.yml`.
 - **AWS CLI:**
-  - Usa siempre `--profile fintrack-dev` (cuenta 966378755474); el perfil por defecto apunta a otra cuenta.
-  - Verifica antes de usarla: `aws sts get-caller-identity --profile fintrack-dev` debe devolver la cuenta `966378755474`. Si no coincide, para.
+  - Usa siempre `--profile teamcloud` (cuenta 417032138187); el perfil por defecto apunta a otra cuenta.
+  - Verifica antes de usarla: `aws sts get-caller-identity --profile teamcloud` debe devolver la cuenta `417032138187`. Si no coincide, para.
   - **Permitido sin preguntar:** Andrés autorizó el 2026-10-25 cualquier comando de AWS en cualquier servicio para este proyecto. Cada acción que cree o cambie recursos se reporta al terminar.
   - **Sigue requiriendo OK explícito:**
     - compras: **registrar o renovar un dominio solo con el nombre exacto confirmado por escrito**;
@@ -168,7 +168,7 @@ Si Playwright no tiene navegador instalado: `npx playwright install chromium`. E
 - **Pull requests:**
   - Se mergean con merge commit (`gh pr merge --merge`), para conservar los commits firmados por tarea. Nunca squash ni rebase.
   - La descripción del PR: de 2 a 5 frases, sin "Generated with Claude Code" ni ninguna coautoría o mención de IA.
-  - Andrés autorizó el 2026-10-25 a hacer push, abrir PR y mergearlos sin parada previa, **siempre con el CI en verde**. Cada merge publica en https://andres.tekhos.com, así que tras mergear se le reporta qué se publicó.
+  - Andrés autorizó el 2026-10-25 a hacer push, abrir PR y mergearlos sin parada previa, **siempre con el CI en verde**. Cada merge publica en https://andres.teamcloudsolutions.com, así que tras mergear se le reporta qué se publicó.
 - **Dependencias y actions:** versiones con al menos 14 días desde su release; actions fijadas por SHA. Los PR de Dependabot se revisan con la misma regla y no se mergean el mismo día de la release.
 - **Nunca se mergea con el CI en rojo** ni con `npm test` fallando en local. Las decisiones D1–D5 y las excepciones del detector siguen requiriendo a Andrés aunque el merge sea automático.
 - **Si algo falla:** para y repórtalo. No hagas stash ni descartes cambios.

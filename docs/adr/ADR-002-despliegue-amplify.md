@@ -1,6 +1,7 @@
 # ADR-002: Despliegue en AWS Amplify Hosting
 
 - **Estado:** aceptado. App `landing-andres-mejia` (`d1hswm1m43q8p7`) creada el 2026-10-25 y `andres.tekhos.com` asociado a `main`.
+- **Actualización 2026-12-07:** la app se movió a la cuenta de Team Cloud `417032138187` (perfil `teamcloud`) como `d1bcjqd24lgeaa`, publicada en `andres.teamcloudsolutions.com`. `andres.tekhos.com` redirige con 301 al dominio nuevo.
 - **Fecha:** 2026-10-25
 
 ## Contexto
