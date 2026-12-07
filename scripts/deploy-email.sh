@@ -3,8 +3,8 @@
 # No imprime ningún secreto. Uso: FORWARD_TO=buzon@personal scripts/deploy-email.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PROFILE=fintrack-dev
-ACCOUNT=966378755474
+PROFILE=teamcloud
+ACCOUNT=417032138187
 SEND_REGION=eu-west-1
 RECV_REGION=us-east-1
 : "${FORWARD_TO:?Falta FORWARD_TO (buzón personal que recibe el reenvío)}"

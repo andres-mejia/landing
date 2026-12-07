@@ -7,7 +7,7 @@ Parameters:
     Default: tekhos.com
   HostedZoneId:
     Type: String
-    Default: Z025408038NPHX3W382AH
+    Default: Z08954321AWQSUIZTG8S4
   DmarcReportsTo:
     Type: String
     Default: dmarc@tekhos.com
@@ -74,7 +74,10 @@ Resources:
       Name: !Ref Domain
       Type: TXT
       TTL: '1800'
-      ResourceRecords: ['"v=spf1 include:amazonses.com ~all"']
+      # Un solo TXT en la raíz: también lleva la verificación de Google Search Console.
+      ResourceRecords:
+        - '"v=spf1 include:amazonses.com ~all"'
+        - '"google-site-verification=HvUg-85_8Vn6lt4S3vGgoQb0vUVlnM9vBk7pvdiL8a4"'
   Dmarc:
     Type: AWS::Route53::RecordSet
     Properties:
