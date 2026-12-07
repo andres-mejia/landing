@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Tekhos, envio de correo con SES en eu-west-1 (cuenta en produccion). Identidad tekhos.com con DKIM, MAIL FROM, SPF y DMARC, y usuario SMTP que solo puede enviar como *@tekhos.com (ADR-006).
+Description: Tekhos, envio de correo con SES en eu-west-1 (cuenta en produccion). Identidad tekhos.com con DKIM, MAIL FROM, SPF y DMARC (ADR-006). Sin usuario SMTP: tekhos es una marca y nadie escribe desde @tekhos.com.
 
 Parameters:
   Domain:
@@ -87,25 +87,3 @@ Resources:
       TTL: '1800'
       ResourceRecords: [!Sub '"v=DMARC1; p=none; rua=mailto:${DmarcReportsTo}; fo=1"']
 
-  # Usuario para el SMTP de SES ("Enviar como" en Gmail). La clave la crea scripts/ses-smtp-secret.py y la guarda en Secrets Manager.
-  SmtpUser:
-    Type: AWS::IAM::User
-    Properties:
-      UserName: tekhos-ses-smtp
-      Policies:
-        - PolicyName: send-as-tekhos
-          PolicyDocument:
-            Version: '2012-10-17'
-            Statement:
-              - Effect: Allow
-                Action: ses:SendRawEmail
-                Resource: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/${Domain}
-                Condition:
-                  StringLike:
-                    ses:FromAddress: !Sub '*@${Domain}'
-
-Outputs:
-  SmtpUserName:
-    Value: !Ref SmtpUser
-  SmtpHost:
-    Value: !Sub email-smtp.${AWS::Region}.amazonaws.com

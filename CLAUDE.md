@@ -149,11 +149,10 @@ Si Playwright no tiene navegador instalado: `npx playwright install chromium`. E
 
 ## Correo de tekhos.com (ADR-006)
 
-- **Recepción:** comodín `*@tekhos.com` en SES us-east-1 (pila `tekhos-email-receiving`, conjunto `tekhos-inbound`): S3 y Lambda `tekhos-email-forwarder` que reenvía al Gmail personal con `Reply-To` del remitente.
-- **Envío:** identidad `tekhos.com` en SES eu-west-1 (pila `tekhos-email-sending`) con DKIM, MAIL FROM `mail.tekhos.com`, SPF y DMARC `p=none`. SMTP para "Enviar como" con el usuario `tekhos-ses-smtp`; credencial en Secrets Manager `tekhos/ses-smtp`.
+- **Recepción:** comodín `*@tekhos.com` en SES us-east-1 (pila `tekhos-email-receiving`, conjunto `tekhos-inbound`): S3 y Lambda `tekhos-email-forwarder` que reenvía a info@teamcloudsolutions.com con `Reply-To` del remitente.
+- **Envío:** identidad `tekhos.com` en SES eu-west-1 (pila `tekhos-email-sending`) con DKIM, MAIL FROM `mail.tekhos.com`, SPF y DMARC `p=none`. Sin SMTP: tekhos es una marca de Team Cloud Solutions y nadie escribe desde @tekhos.com.
 - **Comandos:**
-  - `FORWARD_TO=… scripts/deploy-email.sh` despliega o actualiza las dos pilas (antes, `node scripts/build-email-stack.mjs` si cambia `forwarder.py`).
-  - `python3 scripts/ses-smtp-secret.py` crea o rota la credencial SMTP; `--test <correo>` envía una prueba. Nunca imprimen el secreto.
+  - `scripts/deploy-email.sh` despliega o actualiza las dos pilas (antes, `node scripts/build-email-stack.mjs` si cambia `forwarder.py`).
 - **No toques `fenora-dev-rules`** (eu-west-1): es el conjunto activo de FENORA.
 
 ## Git (regla dura)
