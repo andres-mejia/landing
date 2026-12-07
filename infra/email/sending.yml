@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Tekhos, envio de correo con SES en eu-west-1 (cuenta en produccion). Identidad tekhos.com con DKIM, MAIL FROM, SPF y DMARC (ADR-006). Sin usuario SMTP: tekhos es una marca y nadie escribe desde @tekhos.com.
+Description: Tekhos, envio de correo con SES en eu-west-1 (cuenta en produccion). Identidad tekhos.com con DKIM, MAIL FROM, SPF y DMARC (ADR-006). Sin usuario SMTP porque tekhos es una marca y nadie escribe desde @tekhos.com.
 
 Parameters:
   Domain:
